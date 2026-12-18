@@ -23,9 +23,9 @@
 | Logo | Repository | Description |
 |:---:|---|---|
 | <img src="https://raw.githubusercontent.com/justutils/brand/master/forktail/forktail.png" width="64" alt="Forktail logo"> | [Forktail](https://github.com/justutils/forktail) | Desktop Git client for Linux, macOS, and Windows, with pull requests and pipelines. |
-| — | [Clay Kit](https://github.com/justutils/clay-kit) | Plugins, skills, and tools for Claude Code, Codex, and other agent hosts. |
+| <img src="https://raw.githubusercontent.com/justutils/brand/master/shared/default-terminal.png" width="64" alt="Default terminal icon"> | [Clay Kit](https://github.com/justutils/clay-kit) | Plugins, skills, and tools for Claude Code, Codex, and other agent hosts. |
 | <img src="https://raw.githubusercontent.com/justutils/laravel-routes-codelens/master/icon.png" width="64" alt="Laravel Routes CodeLens logo"> | [Laravel Routes CodeLens](https://github.com/justutils/laravel-routes-codelens) | Shows Laravel route information above controller methods in VS Code. |
-| — | [License Compliance Checker](https://github.com/justutils/license-compliance-checker) | Checks Composer and npm dependency licenses against a project's license. |
+| <img src="https://raw.githubusercontent.com/justutils/brand/master/shared/default-terminal.png" width="64" alt="Default terminal icon"> | [License Compliance Checker](https://github.com/justutils/license-compliance-checker) | Checks Composer and npm dependency licenses against a project's license. |
 
 Browse [all just:utils repositories](https://github.com/orgs/justutils/repositories).
 
