@@ -26,7 +26,6 @@
 | — | [Clay Kit](https://github.com/justutils/clay-kit) | Plugins, skills, and tools for Claude Code, Codex, and other agent hosts. |
 | <img src="https://raw.githubusercontent.com/justutils/laravel-routes-codelens/master/icon.png" width="64" alt="Laravel Routes CodeLens logo"> | [Laravel Routes CodeLens](https://github.com/justutils/laravel-routes-codelens) | Shows Laravel route information above controller methods in VS Code. |
 | — | [License Compliance Checker](https://github.com/justutils/license-compliance-checker) | Checks Composer and npm dependency licenses against a project's license. |
-| — | [.github](https://github.com/justutils/.github) | Public organization profile and community files for just:utils. |
 
 Browse [all just:utils repositories](https://github.com/orgs/justutils/repositories).
 
