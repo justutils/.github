@@ -5,13 +5,13 @@
 
   <h1>just:utils</h1>
 
-  <p><strong>Useful tools for developers.</strong></p>
-  <p>Programs, developer utilities, automation, rules, scripts, and skills that turn common work into short commands and practical workflows.</p>
+  <p><strong>Useful tools for developers and system administrators.</strong></p>
+  <p>Programs, developer and server utilities, automation, rules, scripts, and skills that turn common work into short commands and practical workflows.</p>
 </div>
 
 ## What lives here
 
-**just:utils** brings together focused tools for software development and operations:
+**just:utils** brings together focused tools for software development, operations, and server management:
 
 - desktop applications and editor extensions;
 - agent plugins, skills, and reusable workflows;
