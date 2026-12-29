@@ -17,6 +17,13 @@
 #       with:
 #         version-file: package.json
 #
+# When the version is written in several files, list them one per line and the
+# check fails if they differ:
+#
+#         version-file: |
+#           server/Cargo.toml
+#           web/package.json
+#
 # Tests stay in the repository: list their job under `needs` of the release job.
 #
 # A tag made here does not start workflows that listen for tags. To build after
@@ -28,7 +35,9 @@ on:
   workflow_call:
     inputs:
       version-file:
-        description: File holding the version. Any .json or .toml manifest, or CMakeLists.txt
+        description: >-
+          File holding the version, or several with the same version, one per line.
+          A .json or .toml manifest, CMakeLists.txt, or a script with a line such as VERSION="1.2.0"
         required: true
         type: string
       changelog:
@@ -96,7 +105,8 @@ jobs:
                       if isinstance(node, str):
                           return node
                   return None
-              fail(f"{name}: unsupported file type")
+              match = re.search(r"""^\s*(?:(?:export|readonly)\s+)?(?:\w+_)?VERSION=["']?([\w.+-]+)["']?\s*(?:#.*)?$""", text, re.M)
+              return match and match[1]
 
           def find_notes(text, version):
               # "## 1.2.0", "## [1.2.0] - 2026-01-31" and "### [1.2.0](url) (date)"
@@ -109,10 +119,18 @@ jobs:
                       return body.strip()
               return ""
 
-          source = os.environ["VERSION_FILE"]
-          version = (find_version(source) or "").removeprefix("v")
-          if not re.fullmatch(r"(0|[1-9]\d*)(\.(0|[1-9]\d*)){2}", version):
-              fail(f"{source}: version {version!r} is not MAJOR.MINOR.PATCH")
+          sources = [line.strip() for line in os.environ["VERSION_FILE"].splitlines() if line.strip()]
+          if not sources:
+              fail("version-file is empty")
+          versions = {}
+          for source in sources:
+              found = (find_version(source) or "").removeprefix("v")
+              if not re.fullmatch(r"(0|[1-9]\d*)(\.(0|[1-9]\d*)){2}", found):
+                  fail(f"{source}: version {found!r} is not MAJOR.MINOR.PATCH")
+              versions[source] = found
+          if len(set(versions.values())) > 1:
+              fail("versions differ: " + ", ".join(f"{name} {found}" for name, found in versions.items()))
+          version = versions[sources[0]]
           notes = find_notes(read(os.environ["CHANGELOG"]), version)
           if not notes:
               fail(f"{os.environ['CHANGELOG']}: no notes for version {version}")
